@@ -15,6 +15,7 @@
 #mobiletime{display:none}
 @media(max-width:670px){body.in-test .topbar{position:sticky;top:0;z-index:3}body.in-test #mobiletime{display:inline-flex;align-items:center;gap:6px}body.in-test .toptools{gap:8px}}
 .compact-brand{display:none;font-weight:750;letter-spacing:-.03em;white-space:nowrap}@media(max-width:900px){.compact-brand{display:inline}.crumb-home{display:none}}@media(max-width:480px){body.in-test .crumb b{display:none}}
+.review-theory ul{padding-inline-start:1.4rem;margin:.65rem 0}.review-theory li+li{margin-top:.45rem}.review-theory h3,.review-theory .theory-topic{margin:.25rem 0}.review-theory details{margin-top:.65rem}.review-theory summary{cursor:pointer}
 </style></head><body>
 <a href="#main" class="skip">Đến nội dung</a><div id="veil" hidden></div>
 <aside id="sidebar" aria-label="Điều hướng chính">
@@ -14179,12 +14180,25 @@ function askSubmit(){const r=summary(db.active);$('dialogbody').innerHTML=`<h2>N
 let reviewFilter='all', lastResult=null;
 const reviewTypes=[['all','Tất cả'],['wrong','Sai'],['blank','Bỏ trống'],['correct','Đúng'],['flag','Gắn cờ']];
 const kind=it=>it.pick===0?'correct':it.pick==null?'blank':'wrong';
+function reviewTheory(q,section){
+ const points=section.points.map(point=>'<li>'+md(point)+'</li>').join('');
+ return `<section class="memory review-theory" aria-label="Lý thuyết từ giáo trình">
+ <h3>Lý thuyết từ giáo trình</h3>
+ <p class="theory-topic"><strong>${esc(section.title)}</strong></p>
+ <ul>${points}</ul>
+ ${section.remember?'<p><strong>Ghi nhớ</strong> · '+md(section.remember)+'</p>':''}
+ <p class="meta">Tóm tắt theo ${esc(section.ref)}.</p>
+ ${link('study/'+q.unit+'/'+q.s,'Xem đầy đủ mục lý thuyết','book','quiet')}
+ <details><summary>Tài liệu gốc của câu hỏi</summary>
+ <p class="meta">Các liên kết dưới đây mở tệp PDF hoặc Word đi kèm website.</p>
+ ${source(q.ref)}${referenceSources(q)}</details></section>`;
+}
 function reviewView(a,index){
  if(lastResult!==a.id){reviewFilter='all';lastResult=a.id}
  const r=summary(a),ids=a.items.map((x,i)=>[x,i]).filter(([it])=>reviewFilter==='all'||(reviewFilter==='flag'?it.flag:kind(it)===reviewFilter)).map(([,i])=>i);
  if(!ids.includes(index))index=ids[0];const it=a.items[index];let details='';
  if(it){const q=bank.get(it.q),s=byId[q.unit].sections[q.s],j=ids.indexOf(index);
- details=`<article class="panel"><div class="tags"><span class="pill">Câu ${index+1}/${r.total}</span><span class="tag">${levelNames[q.level]}</span><span class="tag">${unitLabel(byId[q.unit])}</span>${it.flag?'<span class="tag">⚑ Đã gắn cờ</span>':''}</div><h2 class="question">${esc(q.stem)}</h2><div class="notice"><b>${it.pick===0?'Trả lời đúng':it.pick==null?'Chưa trả lời':'Trả lời sai'}</b> · Bạn chọn ${it.pick==null?'—':'ABCD'[it.order.indexOf(it.pick)]} · Đáp án đúng ${'ABCD'[it.order.indexOf(0)]}</div>${it.order.map((o,i)=>`<div class="option ${o===0?'correct':it.pick===o?'wrong':''}"><span class="letter">${'ABCD'[i]}</span><div><b>${esc(q.options[o])}</b>${o===0||o===it.pick?`<div class="status">${o===0?'✓ Đáp án đúng':''}${it.pick===o?(o===0?' · Bạn đã chọn':'✕ Bạn đã chọn'):''}</div>`:''}<span class="explain">${md(q.why[o])}</span></div></div>`).join('')}<div class="memory"><b>${it.pick===0?'Đối chiếu lý thuyết':'Nên ôn lại'}</b><br>${link('study/'+q.unit+'/'+q.s,esc(s.title),'book','quiet')}<br>${source(q.ref)}${referenceSources(q)}</div><div class="questionnav">${button('reviewjump','Câu trước','back','btn',`data-i="${ids[j-1]}" ${j===0?'disabled':''}`)}${button('reviewjump','Câu tiếp','forward','btn',`data-i="${ids[j+1]}" ${j===ids.length-1?'disabled':''}`)}</div></article>`}
+ details=`<article class="panel"><div class="tags"><span class="pill">Câu ${index+1}/${r.total}</span><span class="tag">${levelNames[q.level]}</span><span class="tag">${unitLabel(byId[q.unit])}</span>${it.flag?'<span class="tag">⚑ Đã gắn cờ</span>':''}</div><h2 class="question">${esc(q.stem)}</h2><div class="notice"><b>${it.pick===0?'Trả lời đúng':it.pick==null?'Chưa trả lời':'Trả lời sai'}</b> · Bạn chọn ${it.pick==null?'—':'ABCD'[it.order.indexOf(it.pick)]} · Đáp án đúng ${'ABCD'[it.order.indexOf(0)]}</div>${it.order.map((o,i)=>`<div class="option ${o===0?'correct':it.pick===o?'wrong':''}"><span class="letter">${'ABCD'[i]}</span><div><b>${esc(q.options[o])}</b>${o===0||o===it.pick?`<div class="status">${o===0?'✓ Đáp án đúng':''}${it.pick===o?(o===0?' · Bạn đã chọn':'✕ Bạn đã chọn'):''}</div>`:''}<span class="explain">${md(q.why[o])}</span></div></div>`).join('')}${reviewTheory(q,s)}<div class="questionnav">${button('reviewjump','Câu trước','back','btn',`data-i="${ids[j-1]}" ${j===0?'disabled':''}`)}${button('reviewjump','Câu tiếp','forward','btn',`data-i="${ids[j+1]}" ${j===ids.length-1?'disabled':''}`)}</div></article>`}
  return back('history','Lịch sử làm bài')+intro('Kết quả bài làm',esc(a.title)+' · '+dateText(a.end)+(a.expired?' · Đã tự nộp khi hết giờ':''))+`<section class="panel resulttop"><div class="score"><div>${scoreText(r)}<small>/10 điểm</small></div></div><div class="rowbody"><h2>Kết quả tổng hợp</h2><div class="resultstats">${[[r.total,'Tổng câu'],[r.right,'Đúng'],[r.wrong,'Sai'],[r.blank,'Bỏ trống'],[percent(r.right,r.total)+'%','Đúng / tổng câu'],[(r.total-r.blank)?percent(r.right,r.total-r.blank)+'%':'—','Đúng / đã trả lời'],[timeText(a.end-a.start),'Thời gian']].map(([v,t])=>`<div><b>${v}</b><small>${t}</small></div>`).join('')}</div><div class="actions">${button('retry',a.items.length===PAPER_SIZE?'Làm lại đề này':'Ôn lại theo đề 50 câu','history','btn',`data-id="${a.id}"`)}${button('fresh',byId[a.config.key]?'Chọn đề theo chương':'Tạo đề mới','shuffle','btn primary',`data-id="${a.id}"`)}</div></div></section><div class="sectionhead" id="reviewhead"><h2>Xem lời giải</h2></div><div class="tabbar">${reviewTypes.map(([k,t])=>{const num=k==='all'?r.total:k==='flag'?a.items.filter(x=>x.flag).length:k==='correct'?r.right:k==='wrong'?r.wrong:r.blank;return button('filter',`${t} (${num})`,'','btn',`data-filter="${k}" aria-pressed="${reviewFilter===k}"`)}).join('')}</div>${ids.length?`<div class="quizgrid">${details}<aside class="panel"><h3>Chọn câu để xem</h3><div class="palette">${ids.map(i=>{const item=a.items[i];return button('reviewjump',i+1,'','qnum '+(i===index?'current ':'')+kind(item),`data-i="${i}" aria-label="Câu ${i+1}, ${item.pick===0?'đúng':item.pick==null?'bỏ trống':'sai'}"`)}).join('')}</div></aside></div>`:`<section class="panel">${empty('check','Không có câu thuộc nhóm này','Chọn bộ lọc khác để tiếp tục xem lời giải.')}</section>`}`
 }
 
