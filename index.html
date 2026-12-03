@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Yank Review – Giáo dục học</title>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>EduReview – Giáo dục học</title>
 <style>:root{color-scheme:light;--bg:#f6f8f7;--paper:#fff;--ink:#182e29;--muted:#526760;--soft:#edf3ef;--line:#dce5df;--green:#116853;--selected:#e1f0e8;--accent:#f5c566;--good:#116440;--goodbg:#e2f5e7;--bad:#a8323a;--badbg:#ffedef;--shadow:0 3px 15px #1c483506;--side:226px}
 :root[data-theme=dark]{color-scheme:dark;--bg:#12211f;--paper:#1a2b27;--ink:#e6f1eb;--muted:#acc2b8;--soft:#223a32;--line:#354d43;--green:#8ad4b2;--selected:#254b3d;--good:#a1e4b1;--goodbg:#1d402c;--bad:#ffa9b0;--badbg:#4a2b30;--shadow:none}
 *{box-sizing:border-box}html{scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Arial,sans-serif}a,button,input,select{font:inherit}a{color:var(--green);text-decoration:none}button{cursor:pointer;color:inherit}button,input,select{border:1px solid var(--line);background:var(--paper);border-radius:9px}button:disabled,input:disabled{opacity:.48;cursor:not-allowed}button:not(:disabled),a{transition:background .15s,box-shadow .15s,transform .15s}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #dc9d31;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.32}h1{font-size:clamp(1.7rem,3vw,2.15rem);letter-spacing:-.04em}h2{font-size:1.3rem;letter-spacing:-.025em}h3{font-size:1.05rem}small,.meta{color:var(--muted);font-size:.85rem}.ic{width:1.16em;height:1.16em;flex:none;vertical-align:-.18em;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}.skip{position:fixed;z-index:10;top:-80px;background:var(--paper);padding:10px}.skip:focus{top:5px}
@@ -19,10 +19,10 @@
 </style></head><body>
 <a href="#main" class="skip">Đến nội dung</a><div id="veil" hidden></div>
 <aside id="sidebar" aria-label="Điều hướng chính">
-<a class="brand" href="#home"><span>Yank <span class="brandaccent">Review</span><small>GIÁO DỤC HỌC</small></span></a>
+<a class="brand" href="#home"><span>Edu<span class="brandaccent">Review</span><small>GIÁO DỤC HỌC</small></span></a>
 <nav id="nav"></nav>
 <div class="sidefoot"><span class="avatar">SV</span><div><b>Góc sinh viên</b><small>Lưu trên thiết bị này</small></div></div></aside>
-<div class="workspace"><header class="topbar"><button class="iconbtn mobile" id="menu" aria-label="Mở điều hướng" aria-expanded="false" aria-controls="sidebar" data-icon="menu"></button><div class="crumb"><span class="crumb-root"><span class="crumb-home" data-icon="home"></span><a class="compact-brand" href="#home">Yank Review</a></span><span>Không gian học tập</span><i>/</i><b id="crumb"></b></div><div class="toptools"><span id="mobiletime" class="clock" aria-label="Đồng hồ làm bài"></span><span class="today" id="today"></span><button id="theme" class="iconbtn" aria-label="Đổi giao diện"></button></div></header>
+<div class="workspace"><header class="topbar"><button class="iconbtn mobile" id="menu" aria-label="Mở điều hướng" aria-expanded="false" aria-controls="sidebar" data-icon="menu"></button><div class="crumb"><span class="crumb-root"><span class="crumb-home" data-icon="home"></span><a class="compact-brand" href="#home">EduReview</a></span><span>Không gian học tập</span><i>/</i><b id="crumb"></b></div><div class="toptools"><span id="mobiletime" class="clock" aria-label="Đồng hồ làm bài"></span><span class="today" id="today"></span><button id="theme" class="iconbtn" aria-label="Đổi giao diện"></button></div></header>
 <div id="warning" role="alert" hidden></div><main id="main" tabindex="-1"></main>
 </div><dialog id="dialog"><div id="dialogbody"></div></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script type="application/json" id="course-data">[
@@ -14220,7 +14220,7 @@ function render(resetScroll=true){
  else if(view==='saved')html=saved();
  else if(view==='history'){html=historyView();active='stats'}
  else {view='home';active=view;html=home()}
- $('crumb').textContent=routeNames[view]||'Tổng quan';document.title=`${routeNames[view]||'Tổng quan'} · Yank Review – Giáo dục học`;
+ $('crumb').textContent=routeNames[view]||'Tổng quan';document.title=`${routeNames[view]||'Tổng quan'} · EduReview – Giáo dục học`;
  document.querySelectorAll('#nav a').forEach(a=>{if(a.dataset.nav===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  doc.innerHTML=`<div class="${resetScroll&&view!=='test'?'page':''}">${html}</div>`;
  document.body.classList.toggle('in-test',view==='test'&&Boolean(db.active));
